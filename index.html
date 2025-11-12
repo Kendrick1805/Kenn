@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elysium - Luxury Hotel Paradise</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header" role="banner">
+        <div class="header-container">
+
+            <div class="logo-section">
+                <img class="logo" src="Logo Final.png" alt="Elysium Logo">
+                <div class="brand-text">
+                    <h1 class="hotel-name">ELYSIUM</h1>
+                    <p class="tagline">PARADISE AWAITS</p>
+                </div>
+            </div>
+
+
+            <nav class="nav-controls">
+
+                <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+
+
+                <button class="profile-btn" id="profileBtn" aria-label="User profile menu" aria-expanded="false" aria-controls="profileDropdown">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M 12 14 C 8 14 5 16 5 20 L 19 20 C 19 16 16 14 12 14"/>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+
+        <nav class="nav-menu" id="navMenu" role="navigation" aria-label="Main navigation">
+            <ul class="nav-list">
+                <li><a href="#rooms" class="nav-link" onclick="navigateToRooms(event)">Rooms</a></li>
+                <li><a href="#location" class="nav-link">Location</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+            </ul>
+        </nav>
+
+        <div class="profile-dropdown" id="profileDropdown" role="menu" aria-label="Profile menu">
+            <button class="dropdown-item" id="loginBtn" role="menuitem">Log In</button>
+            <button class="dropdown-item" id="registerBtn" role="menuitem">Register</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="hero" role="region" aria-label="Hero section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h2 class="hero-title">Welcome to Elysium</h2>
+                <p class="hero-subtitle">Where Luxury Meets Paradise</p>
+                <a href="booking.html" class="btn btn-primary btn-large">Discover Your Escape</a>
+            </div>
+        </section>
+
+        <section class="features" id="features" role="region" aria-label="Hotel features">
+            <div class="container">
+                <h2 class="section-title">Exclusive Amenities</h2>
+                <div class="features-grid">
+                    <article class="feature-card" onclick="openAmenityDetail('infinity-pool')">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M 20 50 Q 30 40 50 40 Q 70 40 80 50" fill="none" stroke="currentColor" stroke-width="3"/>
+                                <path d="M 20 60 Q 30 50 50 50 Q 70 50 80 60" fill="none" stroke="currentColor" stroke-width="3"/>
+                                <path d="M 20 70 Q 30 60 50 60 Q 70 60 80 70" fill="none" stroke="currentColor" stroke-width="3"/>
+                                <rect x="15" y="70" width="70" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Infinity Pool</h3>
+                        <p class="feature-description">Heated infinity pool overlooking panoramic vistas</p>
+                        <div class="feature-image-overlay">
+                            <img src="infinity.png" alt="Infinity Pool">
+                        </div>
+                    </article>
+
+                    <article class="feature-card" onclick="openAmenityDetail('fitness-center')">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="20" y="40" width="60" height="8" rx="4"/>
+                                <circle cx="35" cy="30" r="6"/>
+                                <circle cx="65" cy="30" r="6"/>
+                                <rect x="30" y="55" width="8" height="25" rx="2"/>
+                                <rect x="62" y="55" width="8" height="25" rx="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Fitness Center</h3>
+                        <p class="feature-description">State-of-the-art fitness facilities available 24/7</p>
+                        <div class="feature-image-overlay">
+                            <img src="Gym.png" alt="Fitness Center">
+                        </div>
+                    </article>
+
+                    <article class="feature-card" onclick="openAmenityDetail('gourmet-dining')">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="25" y="30" width="50" height="50" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="40" cy="45" r="5" fill="currentColor"/>
+                                <circle cx="60" cy="45" r="5" fill="currentColor"/>
+                                <path d="M 35 60 Q 50 70 65 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Gourmet Dining</h3>
+                        <p class="feature-description">Michelin-inspired cuisine with world-class chefs</p>
+                        <div class="feature-image-overlay">
+                            <img src="Dinning.png" alt="Gourmet Dining">
+                        </div>
+                    </article>
+
+                    <article class="feature-card" onclick="openAmenityDetail('evening-entertainment')">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="10" fill="currentColor"/>
+                                <path d="M 50 20 L 55 35 L 70 35 L 58 45 L 63 60 L 50 50 L 37 60 L 42 45 L 30 35 L 45 35 Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Evening Entertainment</h3>
+                        <p class="feature-description">Live performances and curated experiences nightly</p>
+                        <div class="feature-image-overlay">
+                            <img src="Enter.png" alt="Evening Entertainment">
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="room-rates" id="rooms" role="region" aria-label="Room rates">
+            <div class="container">
+                <h2 class="section-title">Rooms</h2>
+                <div class="rooms-scroll-container">
+                    <div class="rooms-carousel">
+                        <div class="room-browse-card" onclick="navigateToRoomDetail('solo')">
+                            <div class="room-card-image">
+                                <img src="Solo Room.png" alt="Solo Room">
+                            </div>
+                            <div class="room-card-content">
+                                <h3>Solo Room</h3>
+                                <p>The Solo Room offers a warm and modern space designed for comfort. Inside, you'll find a cozy single bed with soft linens, a flat-screen TV, a work desk, and a private bathroom with hot...</p>
+                                <span class="learn-more">LEARN MORE →</span>
+                            </div>
+                        </div>
+
+                        <div class="room-browse-card" onclick="navigateToRoomDetail('deluxe')">
+                            <div class="room-card-image">
+                                <img src="Deluxe.png" alt="Deluxe Room">
+                            </div>
+                            <div class="room-card-content">
+                                <h3>Deluxe Room</h3>
+                                <p>Designed for couples or small families, the Deluxe Room showcases a comfortable queen-size bed, elegant lighting, and contemporary décor. Guests can enjoy a lounging area, flat-screen TV, mini...</p>
+                                <span class="learn-more">LEARN MORE →</span>
+                            </div>
+                        </div>
+
+                        <div class="room-browse-card" onclick="navigateToRoomDetail('twin')">
+                            <div class="room-card-image">
+                                <img src="Twin.png" alt="Twin Deluxe Room">
+                            </div>
+                            <div class="room-card-content">
+                                <h3>Twin Deluxe Room</h3>
+                                <p>The Twin Deluxe Room features two queen-size beds, ideal for families or friends traveling together. The room offers a spacious layout with modern interiors, flat-screen TV, air conditioning, a minbar...</p>
+                                <span class="learn-more">LEARN MORE →</span>
+                            </div>
+                        </div>
+
+                        <div class="room-browse-card" onclick="navigateToRoomDetail('penthouse')">
+                            <div class="room-card-image">
+                                <img src="Penthouse.png" alt="Penthouse Suite">
+                            </div>
+                            <div class="room-card-content">
+                                <h3>Penthouse Suite</h3>
+                                <p>The Penthouse Suite is Elysium Hotel's most luxurious accommodation. It features a spacious living and dining area, a king-size bed, a private balcony with panoramic city views, and the largest...</p>
+                                <span class="learn-more">LEARN MORE →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="location" id="location" role="region" aria-label="Hotel location">
+            <div class="container">
+                <h2 class="section-title">Perfectly Positioned</h2>
+                <div class="location-content">
+                    <div class="location-info">
+                        <h3>Gateway to Paradise</h3>
+                        <p>Elysium is strategically nestled in the most coveted location, offering seamless access to cultural attractions, fine dining, and vibrant entertainment venues.</p>
+                        <p><strong>Address:</strong> Quirino Highway, Novaliches, Quezon City, 12345</p>
+                    </div>
+                    <div class="location-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2808.8559651767855!2d121.03261782988965!3d14.69913274627374!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b0d899095555%3A0x523cb309be95e9a6!2sQuezon%20City%20University%20-%20Main!5e0!3m2!1sen!2sph!4v1762854048626!5m2!1sen!2sph" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+        <section class="services" id="services" role="region" aria-label="Hotel services">
+            <div class="container">
+                <h2 class="section-title">Elevated Services</h2>
+                <div class="services-grid">
+                    <div class="service-item" onclick="navigateToService('concierge')">
+                        <div class="service-image">
+                            <img src="Concierge.png" alt="24/7 Concierge Service">
+                        </div>
+                        <h3>24/7 Concierge</h3>
+                        <p>Round-the-clock assistance for all your needs</p>
+                        <span class="service-arrow">→</span>
+                    </div>
+                    <div class="service-item" onclick="navigateToService('roomservice')">
+                        <div class="service-image">
+                            <img src="Service.png" alt="Room Service">
+                        </div>
+                        <h3>Room Service</h3>
+                        <p>Fine dining delivered to your room anytime</p>
+                        <span class="service-arrow">→</span>
+                    </div>
+                    <div class="service-item" onclick="navigateToService('spa')">
+                        <div class="service-image">
+                            <img src="Spa.png" alt="Spa and Wellness">
+                        </div>
+                        <h3>Spa & Wellness</h3>
+                        <p>Rejuvenate with our premium spa treatments</p>
+                        <span class="service-arrow">→</span>
+                    </div>
+                    <div class="service-item" onclick="navigateToService('business')">
+                        <div class="service-image">
+                            <img src="Businessss.png" alt="Business Center">
+                        </div>
+                        <h3>Business Center</h3>
+                        <p>Fully equipped facilities for business travelers</p>
+                        <span class="service-arrow">→</span>
+                    </div>
+                    <div class="service-item" onclick="navigateToService('events')">
+                        <div class="service-image">
+                            <img src="Event.png" alt="Event Hosting">
+                        </div>
+                        <h3>Event Hosting</h3>
+                        <p>Perfect venues for conferences and celebrations</p>
+                        <span class="service-arrow">→</span>
+                    </div>
+                    <div class="service-item" onclick="navigateToService('airport')">
+                        <div class="service-image">
+                            <img src="Airport.png" alt="Airport Transfer">
+                        </div>
+                        <h3>Airport Transfer</h3>
+                        <p>Convenient transportation to and from airport</p>
+                        <span class="service-arrow">→</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ratings" id="ratings" role="region" aria-label="Guest ratings">
+            <div class="container">
+                <h2 class="section-title">Guest Testimonials</h2>
+                <div class="ratings-container">
+                    <div class="average-rating">
+                        <div class="rating-score">4.9</div>
+                        <div class="rating-stars">
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                            <span class="star filled">★</span>
+                        </div>
+                        <p class="rating-count">Based on 3,247 reviews</p>
+                    </div>
+
+                    <div class="testimonials">
+                        <article class="testimonial-card">
+                            <div class="testimonial-stars">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                            </div>
+                            <p class="testimonial-text">"An absolute paradise! Every detail was perfect."</p>
+                            <p class="testimonial-author">— Nasus vs Godzilla</p>
+                        </article>
+
+                        <article class="testimonial-card">
+                            <div class="testimonial-stars">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                            </div>
+                            <p class="testimonial-text">"Exceptional service and breathtaking views!"</p>
+                            <p class="testimonial-author">— I love you baby</p>
+                        </article>
+
+                        <article class="testimonial-card">
+                            <div class="testimonial-stars">
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                                <span class="star filled">★</span>
+                            </div>
+                            <p class="testimonial-text">"Truly a luxurious escape from the everyday world."</p>
+                            <p class="testimonial-author">— Hermod Francisco</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>About Elysium</h3>
+                    <p>Elysium represents the pinnacle of luxury hospitality, where timeless elegance meets contemporary comfort in an unforgettable sanctuary.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><strong>Phone:</strong> +(63) 912 9321 312-ELYSIUM</p>
+                    <p><strong>Email:</strong> hotel@elysium.com</p>
+                    <p><strong>Address:</strong> Quirino Highway, Novaliches, Quezon City</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook" title="Facebook">f</a>
+                        <a href="#" aria-label="Instagram" title="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter" title="Twitter">𝕏</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Elysium. All rights reserved. Paradise Preserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal" id="serviceModal" role="dialog" aria-labelledby="serviceTitle" aria-hidden="true">
+        <div class="modal-content modal-service">
+            <button class="modal-close" aria-label="Close service modal">&times;</button>
+            <div class="service-detail-wrapper">
+                <div class="service-detail-image-wrapper">
+                    <img id="serviceImage" src="/placeholder.svg?height=350&width=280" alt="Service image" class="service-detail-image">
+                </div>
+                <div class="service-detail-content">
+                    <h2 id="serviceTitle" class="service-detail-title"></h2>
+                    <div id="serviceDescription" class="service-description"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="loginModal" role="dialog" aria-labelledby="loginTitle" aria-hidden="true">
+        <div class="modal-content modal-auth">
+            <button class="modal-close" aria-label="Close login modal">&times;</button>
+            <h2 id="loginTitle" class="modal-title modal-auth-title">Log In</h2>
+            <form class="auth-form" id="loginFormLegacy" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmailLegacy">Email</label>
+                    <input type="email" id="loginEmailLegacy" name="email" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="loginPasswordLegacy">Password</label>
+                    <input type="password" id="loginPasswordLegacy" name="password" required aria-required="true">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">LOG IN</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal" role="dialog" aria-labelledby="registerTitle" aria-hidden="true">
+        <div class="modal-content modal-auth">
+            <button class="modal-close" aria-label="Close register modal">&times;</button>
+            <h2 id="registerTitle" class="modal-title modal-auth-title">Register</h2>
+            <form class="auth-form" id="registerFormLegacy" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="registerNameLegacy">Full Name</label>
+                    <input type="text" id="registerNameLegacy" name="name" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="registerEmailLegacy">Email</label>
+                    <input type="email" id="registerEmailLegacy" name="email" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="registerPasswordLegacy">Password</label>
+                    <input type="password" id="registerPasswordLegacy" name="password" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmLegacy">Confirm Password</label>
+                    <input type="password" id="registerConfirmLegacy" name="confirm" required aria-required="true">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">REGISTER</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="successModal" role="dialog" aria-labelledby="successTitle" aria-hidden="true">
+        <div class="modal-content modal-success">
+            <h2 id="successTitle" class="modal-title">Success!</h2>
+            <p id="successMessage"></p>
+            <button class="btn btn-primary" id="successClose">Close</button>
+        </div>
+    </div>
+
+    <div class="modal" id="roomDetailModal" role="dialog" aria-labelledby="roomDetailTitle" aria-hidden="true">
+        <div class="modal-content modal-room-detail">
+            <button class="modal-close" aria-label="Close room detail modal">&times;</button>
+            <div class="room-detail-wrapper">
+                <div class="room-detail-image">
+                    <img src="/images/design-mode/Deluxe(1).png" alt="Room image">
+                </div>
+                <div class="room-detail-content">
+                    <h2 id="roomDetailTitle" class="room-detail-title"></h2>
+                    <p id="roomDetailDescription" class="room-detail-description"></p>
+                    
+                    <div class="room-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Room Size</span>
+                            <span class="spec-value" id="roomSize"></span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Guests</span>
+                            <span class="spec-value" id="roomGuests"></span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Beds</span>
+                            <span class="spec-value" id="roomBeds"></span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Rooms</span>
+                            <span class="spec-value" id="roomRooms"></span>
+                        </div>
+                    </div>
+
+                    <div class="room-amenities">
+                        <h3 class="amenities-title">Amenities</h3>
+                        <div class="amenities-lists">
+                            <ul class="amenities-list" id="amenitiesList1"></ul>
+                            <ul class="amenities-list" id="amenitiesList2"></ul>
+                        </div>
+                    </div>
+
+                    <a href="booking.html" class="btn btn-primary" style="margin-top: var(--spacing-lg); display: inline-block;">Book Now!</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="amenityModal" role="dialog" aria-labelledby="amenityTitle" aria-hidden="true">
+        <div class="modal-content modal-amenity">
+            <button class="modal-close" aria-label="Close amenity modal">&times;</button>
+            <div class="amenity-detail-wrapper">
+                <div class="amenity-detail-image-wrapper">
+                    <img id="amenityImage" src="/placeholder.svg?height=350&width=280" alt="Amenity image" class="amenity-detail-image">
+                </div>
+                <div class="amenity-detail-content">
+                    <h2 id="amenityTitle" class="amenity-detail-title"></h2>
+                    <div id="amenityDescription" class="amenity-description"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

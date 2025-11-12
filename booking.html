@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Stay - Elysium</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header" role="banner">
+        <div class="header-container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-link">
+                    <img class="logo" src="Logo Final.png" alt="Elysium Logo">
+                </a>
+                <div class="brand-text">
+                    <h1 class="hotel-name">ELYSIUM</h1>
+                    <p class="tagline">PARADISE AWAITS</p>
+                </div>
+            </div>
+            <a href="index.html" class="btn btn-secondary btn-back-home">← Back to Home</a>
+        </div>
+    </header>
+
+
+    <main class="booking-main">
+        <section class="booking-section" role="region" aria-label="Booking form">
+            <div class="container">
+                <h1 class="section-title">Book Your Paradise</h1>
+                <form class="booking-form" id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group form-full">
+                            <label for="bookingName">Full Name *</label>
+                            <input type="text" id="bookingName" name="name" required aria-required="true">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group form-full">
+                            <label for="bookingEmail">Email *</label>
+                            <input type="email" id="bookingEmail" name="email" required aria-required="true">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group form-full">
+                            <label for="bookingPhone">Phone Number *</label>
+                            <input type="tel" id="bookingPhone" name="phone" required aria-required="true">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group form-full">
+                        <label for="roomTypeSelect">Room Type *</label>
+                        <select id="roomTypeSelect" name="roomType" required aria-required="true" onchange="selectRoom(this.value)">
+                            <option value="">Select a Room</option>
+                            <option value="solo">Solo Room - ₱3,500/night</option>
+                            <option value="deluxe">Deluxe Room - ₱5,200/night</option>
+                            <option value="twin">Twin Deluxe Room - ₱6,800/night</option>
+                            <option value="penthouse">Penthouse Suite - ₱15,500/night</option>
+                        </select>
+                        <input type="hidden" id="bookingRoom" name="room" required aria-required="true">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingCheckIn">Check-in Date *</label>
+                            <input type="date" id="bookingCheckIn" name="checkIn" required aria-required="true">
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingCheckOut">Check-out Date *</label>
+                            <input type="date" id="bookingCheckOut" name="checkOut" required aria-required="true">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group form-full">
+                            <label for="bookingGuests">Number of Guests *</label>
+                            <input type="number" id="bookingGuests" name="guests" min="1" max="4" required aria-required="true">
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-large btn-block" id="bookingSubmitBtn" onclick="handleBookingSubmit()">
+                        Confirm Booking
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div class="bk-confirmation-panel" id="bookingConfirmationPanel" role="dialog" aria-labelledby="bk-confirm-title" aria-hidden="true">
+        <div class="bk-confirmation-content">
+            <h1 id="bk-confirm-title" class="bk-confirm-title">Booking Confirmation</h1>
+            
+            <div class="bk-confirm-details">
+                <div class="bk-detail-row">
+                    <span class="bk-label">Name:</span>
+                    <span class="bk-value" id="bk-detail-name">-</span>
+                </div>
+                
+                <div class="bk-detail-row">
+                    <span class="bk-label">Email:</span>
+                    <span class="bk-value" id="bk-detail-email">-</span>
+                </div>
+                
+                <div class="bk-detail-row">
+                    <span class="bk-label">Phone:</span>
+                    <span class="bk-value" id="bk-detail-phone">-</span>
+                </div>
+                
+                <div class="bk-detail-row">
+                    <span class="bk-label">Room Type:</span>
+                    <span class="bk-value" id="bk-detail-room">-</span>
+                </div>
+                
+                <div class="bk-detail-row">
+                    <span class="bk-label">Check-in:</span>
+                    <span class="bk-value" id="bk-detail-checkin">-</span>
+                </div>
+                
+                <div class="bk-detail-row">
+                    <span class="bk-label">Check-out:</span>
+                    <span class="bk-value" id="bk-detail-checkout">-</span>
+                </div>
+                
+                <div class="bk-detail-row">
+                    <span class="bk-label">Number of Nights:</span>
+                    <span class="bk-value" id="bk-detail-nights">-</span>
+                </div>
+                
+                <div class="bk-detail-row">
+                    <span class="bk-label">Number of Guests:</span>
+                    <span class="bk-value" id="bk-detail-guests">-</span>
+                </div>
+            </div>
+
+            <button class="bk-confirm-btn" onclick="bkConfirmBooking()">CONFIRM</button>
+        </div>
+    </div>
+
+    <div class="bk-success-panel" id="bookingSuccessPanel" role="dialog" aria-labelledby="bk-success-title" aria-hidden="true">
+        <div class="bk-success-content">
+            <h1 id="bk-success-title" class="bk-success-title">Success!</h1>
+            <p class="bk-success-subtitle">Thank you for Availing!</p>
+            <p class="bk-success-message">We sent you an email to the email address provided, containing a receipt</p>
+            
+            <div class="bk-success-details">
+                <div class="bk-detail-row">
+                    <span class="bk-label">Name:</span>
+                    <span class="bk-value" id="bk-success-name">-</span>
+                </div>
+                
+                <div class="bk-detail-row">
+                    <span class="bk-label">Email:</span>
+                    <span class="bk-value" id="bk-success-email">-</span>
+                </div>
+                
+                <div class="bk-detail-row">
+                    <span class="bk-label">Phone:</span>
+                    <span class="bk-value" id="bk-success-phone">-</span>
+                </div>
+                
+                <div class="bk-detail-row">
+                    <span class="bk-label">Room Type:</span>
+                    <span class="bk-value" id="bk-success-room">-</span>
+                </div>
+                
+                <div class="bk-detail-row">
+                    <span class="bk-label">Check-in:</span>
+                    <span class="bk-value" id="bk-success-checkin">-</span>
+                </div>
+                
+                <div class="bk-detail-row">
+                    <span class="bk-label">Check-out:</span>
+                    <span class="bk-value" id="bk-success-checkout">-</span>
+                </div>
+                
+                <div class="bk-detail-row">
+                    <span class="bk-label">Number of Nights:</span>
+                    <span class="bk-value" id="bk-success-nights">-</span>
+                </div>
+                
+                <div class="bk-detail-row">
+                    <span class="bk-label">Number of Guests:</span>
+                    <span class="bk-value" id="bk-success-guests">-</span>
+                </div>
+
+                <div class="bk-detail-row bk-booking-id-row">
+                    <span class="bk-label">Your Booking ID:</span>
+                    <span class="bk-value" id="bk-success-bookingid">-</span>
+                </div>
+            </div>
+
+            <button class="bk-done-btn" onclick="bkCloseSuccess()">Done</button>
+        </div>
+    </div>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>About Elysium</h3>
+                    <p>Elysium represents the pinnacle of luxury hospitality, where timeless elegance meets contemporary comfort in an unforgettable sanctuary.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><strong>Phone:</strong> +(63) 912 9321 312-ELYSIUM</p>
+                    <p><strong>Email:</strong> hotel@elysium.com</p>
+                    <p><strong>Address:</strong> Quirino Highway, Novaliches, Quezon City</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook" title="Facebook">f</a>
+                        <a href="#" aria-label="Instagram" title="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter" title="Twitter">𝕏</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Elysium. All rights reserved. Paradise Preserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
